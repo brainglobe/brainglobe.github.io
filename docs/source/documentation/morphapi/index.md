@@ -17,7 +17,7 @@ project \([github](https://github.com/BlueBrain/NeuroM)\) to reconstruct morphol
 
 ## Installation
 
-To install `morphapi` in a python environment with `python >= 3.10` simply:
+To install `morphapi` in a Python environment, simply:
 
 ```text
 pip install morphapi
