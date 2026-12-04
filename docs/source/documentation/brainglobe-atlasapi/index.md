@@ -28,7 +28,7 @@ A number of atlases are in development, but those available currently are:
 - **STPT**: Serial Two Photon Tomography
 ## Installation
 
-BrainGlobe AtlasAPI works with Python >=3.10, and can be installed from PyPI with:
+BrainGlobe AtlasAPI can be installed from PyPI with:
 
 ```bash
 pip install brainglobe-atlasapi

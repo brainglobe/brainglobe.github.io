@@ -66,14 +66,14 @@ The `(base)` is the bit that tells you that conda is set up
 Open a terminal (or Anaconda Prompt) and type:
 
 ```bash
-conda create -c conda-forge --name ENV_NAME python=3.12
+conda create -c conda-forge --name ENV_NAME python=3.13
 ```
 
 This will:
 
 * Create a new conda environment (a kind of walled-off area on your computer that shouldn't affect other parts)
 * Call it something, so you can reference it later (replace `ENV_NAME` with something useful)
-* Install python version 3.12 into it
+* Install Python into it
 
 
 
