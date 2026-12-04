@@ -6,7 +6,7 @@ BrainGlobe atlases are downloaded locally to the user’s machine whenever they 
 By default, they will end up in the `~/.brainglobe/brainglobe-atlasapi` folder, unless differently specified in the `brainglobe-atlasapi` configuration.
 
 The BrainGlobeAtlas class fetches those atlases from a dedicated S3 bucket
-([s3://brainglobe/atlas](https://open.quiltdata.com/b/brainglobe/tree/atlas/)).
+s3://brainglobe/atlas.
 Only members of the BrainGlobe Initiative can upload new atlases to the S3 bucket,
 and this is essential to ensure the interoperability of all atlases that are part of the BrainGlobe suite.
 Still, we want to keep the process open to external contribution,
@@ -163,8 +163,8 @@ if __name__ == "__main__":
 
 ## Uploading the atlas
 
-After the pull request is merged, one of the BrainGlobe core developers will run the script and upload the packaged atlas to [the S3 bucket](https://open.quiltdata.com/b/brainglobe/tree/atlas/).
-The [`last_versions.conf`](https://open.quiltdata.com/b/brainglobe/tree/atlas/atlases/last_versions.conf) file will also be updated to include the new atlas. At this point, the atlas will be available for use in the API.
+After the pull request is merged, one of the BrainGlobe core developers will run the script and upload the packaged atlas to the S3 bucket.
+The `last_versions.conf` file will also need to be updated to include the new atlas. At this point, the atlas will be available for use in the API.
 
 ## Updating an existing atlas
 
