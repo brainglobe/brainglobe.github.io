@@ -8,7 +8,7 @@ language: English
 ---
 # An atlas of the bumblebee brain has been added to BrainGlobe
 
-[Wang et al., 2025](https://doi.org/10.1016/j.cub.2022.04.066) recently published a brain atlas of the bumblebee _Bombus_ _impatiens_, which they used to investigate the the neuroanatomical basis of bees behaviour in different social situations. This is the first insect brain atlas to be added to BrainGlobe, and the second invertebrate brain atlas (following [the cuttlefish atlas](./cuttlefish-atlas-added.md)). Its template image was acquired with confocal microscopy, and is from one representative individual bee brain (Figure 1).
+[Wang et al., 2022](https://doi.org/10.1016/j.cub.2022.04.066) recently published a brain atlas of the bumblebee _Bombus_ _impatiens_, which they used to investigate the the neuroanatomical basis of bees behaviour in different social situations. This is the first insect brain atlas to be added to BrainGlobe, and the second invertebrate brain atlas (following [the cuttlefish atlas](./cuttlefish-atlas-added.md)). Its template image was acquired with confocal microscopy, and is from one representative individual bee brain (Figure 1).
 
 
 ![3D view of the bumble bee brain atlas](./images/bee_atlas_3d.png)
