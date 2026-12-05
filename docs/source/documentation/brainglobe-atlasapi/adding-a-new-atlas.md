@@ -134,7 +134,7 @@ csv files with the structures metadata information, a JSON file laying out the a
 While most atlases will have a set of 3D images that can be used as annotated and template stacks, not all atlases will have mesh files for each brain region in the atlas.
 However, regions’ meshes are used frequently by BrainGlobe tools, especially in `brainrender` for visualizing anatomical data in 3D.
 For this reason, the atlas generation code from BrainGlobe provides functionality that can be used to generate such mesh files.
-A mask image is created which only contains the annotation for the brain region of interest, and a marching cubes algorithm is used to identify the surface of the region; finally, a mesh is created from the output of the marching cubes algorithm, and the results are saved to a .obj file.
+A mask image is created which only contains the annotation for the brain region of interest, which is then used to create a mesh using [vedo](https://pypi.org/project/vedo/) (or optionally, a marching cubes algorithm). The results are saved to a .obj file.
 Repeating the process for each region in the atlas, it is possible to easily create all the necessary meshes.
 
 ### How can I be sure I get credited for the atlas I contributed?
