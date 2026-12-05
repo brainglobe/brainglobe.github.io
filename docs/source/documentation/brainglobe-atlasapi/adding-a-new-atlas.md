@@ -150,7 +150,7 @@ The `ATLAS_PACKAGER` argument in the metadata allow specifying the name and cont
 
 To check if everything went smoothly,
 you can just go to the folder with the atlas content
-(named `atlasname_resolutionum` in the directory you were generating the atlas in) and check out its content.&#x20;
+(named `atlasname_resolutionum` in the directory you were generating the atlas in) and check out its contents.&#x20;
 
 For the metadata, you can just open the json files and inspect them.
 
@@ -158,7 +158,8 @@ Once an atlas is created with BrainGlobe’s atlas generation tools, it can be u
 These include [brainrender](/documentation/brainrender/index) and [brainrender-napari](/tutorials/visualise-atlas-napari) which provide a convenient way to visually inspect the generated atlas meshes.
 
 For example, you can visualise various parts of the Max Planck Zebrafish Brain Atlas next to each other by running the script below. You can do the same with your own newly-packaged atlas (or any other BrainGlobe atlas) by replacing the atlas name, the name of the additional reference, and the acronym of the structure you're interested in, and the BrainGlobe directory. They will open as an image layer, and a label layer, respectively.
-You know the orientation is correct if you are looking at upright (dorsal top, ventral bottom) frontal sections, and when you scroll the slider to inspect sections with a higher index, you are moving from anterior to posterior.
+
+You know the orientation is correct if you are looking at upright (dorsal top, ventral bottom) frontal sections, and when you scroll the slider to inspect sections with a higher index, you are moving from anterior to posterior. Note that in the 3D view, `napari v0.6.0` and later use a different 3D coordinate system to `brainrender`, so you may need to [manually change the coordinate system within napari](https://brainglobe.info/documentation/setting-up/image-definition.html#napari-3d-orientation-for-brainrender). 
 
 ```python
 from brainrender_napari.napari_atlas_representation import NapariAtlasRepresentation
