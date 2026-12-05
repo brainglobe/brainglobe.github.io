@@ -119,7 +119,7 @@ original creators of the atlas data and to provide data used by other BrainGlobe
 * **Meshes dict**: a dictionary with entries of the type structure->file path specifying the path to the .obj mesh file
 of each brain region
 
-Refer to our [template script](https://github.com/brainglobe/brainglobe-atlasapi/blob/main/atlas_scripts/template_script.py) for the recommended structure of the packaging script. We recommend using [pooch](https://pypi.org/project/pooch/) to download files, as it ensures that all files used are up to date. 
+Refer to our [developer's guide](https://brainglobe.info/community/developers/index.html), and see our [template script](https://github.com/brainglobe/brainglobe-atlasapi/blob/main/atlas_scripts/template_script.py) for the recommended structure of the packaging script. We recommend using [pooch](https://pypi.org/project/pooch/) to download files, as it ensures that all files used are up to date. 
 
 ### Atlas generation
 
@@ -180,6 +180,21 @@ if __name__ == "__main__":
     napari_atlas.add_structure_to_viewer("<structure_id>")
     napari.run()
 ```
+
+### Additional documentation to contribute
+
+If you'd like, you can also [contribute a blog post](https://brainglobe.info/community/developers/index.html#to-improve-the-documentation) to our website detailing your atlas. This is a great way to communicate the selling points of your atlas to BrainGlobe users. You have creative freedom in the contents of the blog, but we kindly request that you include the following information: 
+1. A description of the atlas (species, modality, resolution, etc)
+2. Motivation for adding the atlas to BrainGlobe
+3. Images of the atlas
+4. Visualisation instructions and info about adding one's own atlas
+    * See [this example](https://brainglobe.info/blog/danionella-atlas-added.html#how-do-i-use-the-new-atlas) as a reference
+
+Other vital bits of documentation include: 
+* updating our documentation of [atlas details](https://github.com/brainglobe/brainglobe.github.io/tree/main/docs/source/documentation), where we have a short description of each atlas
+* updating our [atlas table](https://github.com/brainglobe/brainglobe.github.io/blob/main/docs/source/documentation/brainglobe-atlasapi/_atlas_table.md)
+* updating our `brainglobe-atlasapi` [README file](https://github.com/brainglobe/brainglobe-atlasapi/blob/main/README.md) (same format as atlas table)
+
 
 ## Uploading the atlas
 
