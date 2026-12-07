@@ -170,4 +170,4 @@ The `last_versions.conf` file will also need to be updated to include the new at
 
 To update an existing atlas, a pull request must be raised to change the existing script.
 Once this pull request is merged, the new atlas will be generated and uploaded to the GIN repository as normal.
-The [`last_versions.conf`](https://open.quiltdata.com/b/brainglobe/tree/atlas/atlases/last_versions.conf) can then be updated to reflect the latest version.
+The `last_versions.conf` can then be updated to reflect the latest version.
