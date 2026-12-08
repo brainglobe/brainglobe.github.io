@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: neuroinformatics-unit/actions/build_sphinx_docs@main
         with:
-          python-version: 3.12
+          python-version: '3.13'
           use-make: true
           github-token: ${{ secrets.GITHUB_TOKEN }}
 

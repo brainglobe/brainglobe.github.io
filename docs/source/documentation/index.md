@@ -3,10 +3,10 @@
 ## Installing BrainGlobe
 
 We always recommend that you install BrainGlobe tools into a virtual environment (managed by software such as `conda` or `venv`).
-Your environment should run Python 3.10, 3.11 or 3.12. To specify the Python version for new conda environment, add it as a parameter on creation:
+BrainGlobe supports recent versions of Python, following the [SPEC 0](https://scientific-python.org/specs/spec-0000/) support policy. To create a new conda environment:
 
 ```bash
-conda create -c conda-forge -n brainglobe-env python=3.12
+conda create -c conda-forge -n brainglobe-env python=3.13
 ```
 
 Once you have created and activated your desired environment, you can install all BrainGlobe tools using `pip`:
