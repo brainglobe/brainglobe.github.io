@@ -42,12 +42,6 @@ Scene
    
    
    
-   
-   
-   
-   
-   
-   
 
    
    .. rubric:: Methods
@@ -60,12 +54,6 @@ Scene
    
    
       ~Scene.add_brain_region
-   
-   
-      ~Scene.add_label
-   
-   
-      ~Scene.add_silhouette
    
    
       ~Scene.close
@@ -124,11 +112,23 @@ Scene
    
    
    
+   
+   
+   
+   
+   
+   
 
    
    .. rubric:: Attributes
 
    .. autosummary::
+   
+   
+      ~Scene.add_label
+   
+   
+      ~Scene.add_silhouette
    
    
       ~Scene.axes_indices

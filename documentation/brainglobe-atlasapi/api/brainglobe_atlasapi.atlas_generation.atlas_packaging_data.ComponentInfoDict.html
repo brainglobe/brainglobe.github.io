@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=3215791a" />
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
@@ -40,10 +40,10 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../../_static/documentation_options.js?v=d45e8c67"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
@@ -934,10 +934,10 @@ wrapup_atlas_from_data (e.g. template_info, annotation_info).</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.clear" title="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a>()</p></td>
-<td><p></p></td>
+<td><p>Remove all items from the dict.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.copy" title="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.copy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copy</span></code></a>()</p></td>
-<td><p></p></td>
+<td><p>Return a shallow copy of the dict.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.fromkeys" title="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.fromkeys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fromkeys</span></code></a>(iterable[, value])</p></td>
 <td><p>Create a new dictionary with keys from iterable and values set to value.</p></td>
@@ -946,10 +946,10 @@ wrapup_atlas_from_data (e.g. template_info, annotation_info).</p>
 <td><p>Return the value for key if key is in the dictionary, else default.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.items" title="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.items"><code class="xref py py-obj docutils literal notranslate"><span class="pre">items</span></code></a>()</p></td>
-<td><p></p></td>
+<td><p>Return a set-like object providing a view on the dict's items.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.keys" title="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.keys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">keys</span></code></a>()</p></td>
-<td><p></p></td>
+<td><p>Return a set-like object providing a view on the dict's keys.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.pop" title="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.pop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pop</span></code></a>(k[,d])</p></td>
 <td><p>If the key is not found, return the default if given; otherwise, raise a KeyError.</p></td>
@@ -964,7 +964,7 @@ wrapup_atlas_from_data (e.g. template_info, annotation_info).</p>
 <td><p>If E is present and has a .keys() method, then does:  for k in E.keys(): D[k] = E[k] If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v In either case, this is followed by: for k in F:  D[k] = F[k]</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.values" title="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.values"><code class="xref py py-obj docutils literal notranslate"><span class="pre">values</span></code></a>()</p></td>
-<td><p></p></td>
+<td><p>Return an object providing a view on the dict's values.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1001,13 +1001,15 @@ wrapup_atlas_from_data (e.g. template_info, annotation_info).</p>
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.clear">
-<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None.</span>&#160; <span class="pre">Remove</span> <span class="pre">all</span> <span class="pre">items</span> <span class="pre">from</span> <span class="pre">D.</span></span></span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.clear" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.clear" title="Link to this definition">#</a></dt>
+<dd><p>Remove all items from the dict.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.copy">
-<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">a</span> <span class="pre">shallow</span> <span class="pre">copy</span> <span class="pre">of</span> <span class="pre">D</span></span></span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.copy" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.copy" title="Link to this definition">#</a></dt>
+<dd><p>Return a shallow copy of the dict.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.fromkeys">
@@ -1023,13 +1025,15 @@ wrapup_atlas_from_data (e.g. template_info, annotation_info).</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.items">
-<span class="sig-name descname"><span class="pre">items</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">a</span> <span class="pre">set-like</span> <span class="pre">object</span> <span class="pre">providing</span> <span class="pre">a</span> <span class="pre">view</span> <span class="pre">on</span> <span class="pre">D's</span> <span class="pre">items</span></span></span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.items" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">items</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.items" title="Link to this definition">#</a></dt>
+<dd><p>Return a set-like object providing a view on the dict’s items.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.keys">
-<span class="sig-name descname"><span class="pre">keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">a</span> <span class="pre">set-like</span> <span class="pre">object</span> <span class="pre">providing</span> <span class="pre">a</span> <span class="pre">view</span> <span class="pre">on</span> <span class="pre">D's</span> <span class="pre">keys</span></span></span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.keys" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.keys" title="Link to this definition">#</a></dt>
+<dd><p>Return a set-like object providing a view on the dict’s keys.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.pop">
@@ -1063,8 +1067,9 @@ In either case, this is followed by: for k in F:  D[k] = F[k]</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.values">
-<span class="sig-name descname"><span class="pre">values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">an</span> <span class="pre">object</span> <span class="pre">providing</span> <span class="pre">a</span> <span class="pre">view</span> <span class="pre">on</span> <span class="pre">D's</span> <span class="pre">values</span></span></span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.values" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#brainglobe_atlasapi.atlas_generation.atlas_packaging_data.ComponentInfoDict.values" title="Link to this definition">#</a></dt>
+<dd><p>Return an object providing a view on the dict’s values.</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -1150,8 +1155,8 @@ In either case, this is followed by: for k in F:  D[k] = F[k]</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1165,7 +1170,7 @@ Created using <a href="https://sphinx-doc.org/">Sphinx</a> 8.2.3.
 <p class="theme-version">
 Built with the
 <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a>
-0.24.0.
+0.25.0.
 </p></div>
       
     </div>

@@ -79,13 +79,12 @@ will create and activate a `conda` environment with the requirements needed
 for a development environment:
 
 ```sh
-conda create -n brainglobe-dev -c conda-forge python=3.12 napari
+conda create -n brainglobe-dev -c conda-forge python=3.13 napari
 conda activate brainglobe-dev
 ```
 
 This installs packages that often can't be installed via `pip`, including
-`pyqt`. The specific version of `Python` is chosen to allow `TensorFlow` to be
-installed on macOS arm64 machines.
+`pyqt`.
 
 To install a specific BrainGlobe project for development, clone the
 GitHub repository, and then run

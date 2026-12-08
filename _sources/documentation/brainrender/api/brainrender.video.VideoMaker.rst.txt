@@ -21,9 +21,6 @@ VideoMaker
    
    
    
-   
-   
-   
 
    
    .. rubric:: Methods
@@ -38,15 +35,25 @@ VideoMaker
       ~VideoMaker.generate_frames
    
    
+   
+
+   
+   
+
+   
+   
+   
+   
+   
+   
+
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+   
       ~VideoMaker.make_video
    
-   
-   
-
-   
-   
-
-   
-
    
    

@@ -30,9 +30,6 @@ Animation
    
    
    
-   
-   
-   
 
    
    .. rubric:: Methods
@@ -56,15 +53,25 @@ Animation
       ~Animation.get_keyframe_framenumber
    
    
+   
+
+   
+   
+
+   
+   
+   
+   
+   
+   
+
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+   
       ~Animation.make_video
    
-   
-   
-
-   
-   
-
-   
-
    
    
