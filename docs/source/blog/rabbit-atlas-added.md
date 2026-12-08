@@ -2,7 +2,7 @@
 blogpost: true
 date: November 28, 2026
 author: Jung Woo Kim
-location: London, England
+location: London, United Kingdom
 category: brainglobe
 language: English
 ---
@@ -31,7 +31,7 @@ The end result will look something like Figure 2.
 
 ![rbt rabbit brain atlas visualised in napari](./images/rbt_napari.png)
 
-**Figure 2: The RBT Rabbit Brain atlas visualised with `brainrender-napari`: with mesh overlays for the brain (grey) and the hippocampus (blue).**
+**Figure 2. The RBT Rabbit Brain atlas visualised with `brainrender-napari`: with mesh overlays for the brain (grey) and the hippocampus (blue).**
 
 ## Why are we adding new atlases?
 
