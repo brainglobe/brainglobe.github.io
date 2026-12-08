@@ -1,6 +1,6 @@
 ---
 blogpost: true
-date: November 28, 2026
+date: December 9, 2026
 author: Jung Woo Kim
 location: London, United Kingdom
 category: brainglobe
@@ -9,7 +9,7 @@ language: English
 
 # An atlas for the New Zealand white rabbit, _Oryctolagus cuniculus_, has been added to BrainGlobe
 
-Rabbits are a useful animal in neuroscience for studying brain development due to their human-like growth trajectories. However, its wide adoption as an animal model has been impeded by a lack of high resolution brain atlases. To this end, [Zhang et al. (2026) from Hainan University](https://dx.doi.org/10.24272/j.issn.2095-8137.2026.045) have developed RBT 1.0, a multi-modal, population averaged atlas of the New Zealand white rabbit. The authors integrated micro-CT, in-vivo and ex-vivo MRI scans of 10 adult male rabbits aged around 8 weeks to create two templates, namely a T1-weighted and T2-weighted MRI template. The template was then manually annotated to give rise to this atlas, available at 150μm and 330μm resolutions. The team at BrainGlobe have packaged this atlas to make it accessible through our ecosystem, and to allow a wider audience to use this atlas for rabbit research. 
+Rabbits are a useful animal in neuroscience for studying brain development due to their human-like growth trajectories. To study this animal model, [Zhang et al. (2026) from Hainan University](https://dx.doi.org/10.24272/j.issn.2095-8137.2026.045) have developed RBT 1.0, a multi-modal, population averaged atlas of the adult New Zealand white rabbit. The authors integrated micro-CT, in-vivo and ex-vivo MRI scans of 10 adult male rabbits aged around 8 weeks to create the template, which was then manually annotated to give rise to this atlas. The main template is the T1-weighted MRI template, and the T2-weighted template has been added as an additional reference. Two resolutions are available for both of these modalities, namely at 150μm as well as a downsampled 330μm resolution. The team at BrainGlobe have packaged this atlas to make it accessible through our ecosystem, and to allow a wider audience to use this atlas for rabbit research. 
 
 The atlas is available at two resolutions:
 * `rbt_rabbit_150um`
