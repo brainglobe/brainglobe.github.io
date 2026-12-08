@@ -2,7 +2,7 @@
 blogpost: true
 date: November 9, 2026
 author: Amirreza Bahramani
-location: London, UK
+location: London, United Kingdom
 category: brainglobe
 language: English
 ---
