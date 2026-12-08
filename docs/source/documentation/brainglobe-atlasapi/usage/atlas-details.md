@@ -722,9 +722,9 @@ This atlas is only available at 500um resolution:
 
 
 ### [RBT Rabbit Brain Atlas](https://dx.doi.org/10.24272/j.issn.2095-8137.2026.045)
-This is a brain atlas of the New Zealand white rabbit. The template image is composed of the averaged MRI scans of 10 
-healthy adult males with an average age of 8 weeks. This was then manually annotated to give rise to two atlases in 150 
-and 330 micron resolution. 
+This is a brain atlas of the New Zealand white rabbit. The main template image is composed of the averaged T1w MRI scans of 10 
+healthy adult males with an average age of 8 weeks, with an additional template of T2w images. This was then manually annotated 
+to give rise to the atlases in 150 micron and downsampled 330 micron resolution. 
 
 Available versions:
 * `rbt_rabbit_150um` - 150μm resolution
