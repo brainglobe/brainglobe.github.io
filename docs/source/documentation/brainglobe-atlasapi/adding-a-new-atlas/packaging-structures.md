@@ -1,3 +1,5 @@
+# Packaging structures
+
 You can read this data from your file format of choice (e.g. txt, json or csv), but this data is represented in BrainGlobe with a list of
 dictionaries where each dictionary describes a region with the following keys:
 
