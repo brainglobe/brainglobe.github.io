@@ -9,6 +9,7 @@ This guide assumes some familiarity with neuroanatomical atlases. If you need a 
 :maxdepth: 1
 what-is-an-atlas
 ```
+TODO: Move this over to another page entirely; this info pertains to all of BG tools, not just packaging!
 
 ## Setting things up 
 First, follow [these instructions](https://brainglobe.info/community/developers/index.html#setting-up-github-repository-locally) to fork the git repository, and install `brainglobe-atlasapi` with optional dependencies `[dev, atlasgen]` within a developer environment. This will allow you to contribute your own atlas packaging scripts to BrainGlobe. 
@@ -57,10 +58,10 @@ Additionally, there is important metadata that must be specified for each atlas:
 
 In addition to the data listed above, it is possible for an atlas to provide multiple co-registered reference images of multiple modalities (e.g., T1-weighted MRI, Nissl staining, and Light Sheet Fluorescence Microscopy images), multiple annotation sets (e.g., separate mouse brain annotation sets based on the Allen, TMBTA and DSURQE atlases), or multiple resolutions (e.g., a 10μm and a downsampled 50μm version). Guidance for packaging these additional references can be found here: 
 
-```{toctree}
-:maxdepth: 1
+```{doc}
 multi-format-atlases
 ```
+TODO: Find a way to refer to this file without creating a toctree!
 
 ## Atlas packaging
 Each BrainGlobe atlas is packaged by a dedicated atlas script, written in Python. The main functions of these scripts are to download atlas data, format them to be compatible with BrainGlobe, and to set the metadata of an atlas all through a final `wrapup_atlas_from_data` function. 
