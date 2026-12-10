@@ -2,7 +2,7 @@
 
 BrainGlobe uses a standardised way of packaging and representing atlas data, allowing for compatibility across a wide range of software tools. This guide will explain how you can contribute your favourite atlases to the BrainGlobe ecosystem programmatically using Python. 
 
-This guide assumes familiarity with neuroanatomical atlases. If you need a refresher, refer to the following guide: 
+This guide assumes some familiarity with neuroanatomical atlases. If you need a refresher, refer to the following guide: 
 
 ```{toctree}
 :maxdepth: 1
@@ -14,9 +14,9 @@ what-is-an-atlas
 To contribute your favourite atlas in a BrainGlobe-compatible format, these are the fundamental ingredients you’ll
 need to have before starting:
 
-1. **Information to credit the atlas**
+1. **A citation**
 
-    A publication and / or a website of the atlas, if available.
+    A doi link of a published paper / preprint in which the atlas was first described, or a link to an atlas' website. 
 2. **A reference / template 3D stack** 
 
     This is a 3D image that represents the anatomy of the brain. 
@@ -38,11 +38,11 @@ where the telecephalon has ID 1, the cortex ID 2, and the visual cortex ID 3, a 
     All region IDs must be non-zero integers, as the ID of 0 is reserved for non-annotated / empty space. 
     :::
 
-4. **A structures / ontology file**
+4. **A structures hierarchy**
 
     This is a description of all the structures of the brain and their hierarchy.
     
-    This is represented in BrainGlobe with a list of
+    You can read this data from your file format of choice (e.g. txt, json or csv), but this data is represented in BrainGlobe with a list of
 dictionaries where each dictionary describes a region with the following keys:
 
     ```python
@@ -67,4 +67,21 @@ dictionaries where each dictionary describes a region with the following keys:
     with `structure_id_path` of length 1). If your atlas does not have a multilevel hierarchy, just create a root region
     that all other regions are children of. How to generate the region hierarchy is up to you; just make sure you have a
     way of generating this list of dictionaries in Python when you start creating the atlas.
+
+Additionally, there is important metadata that must be specified for each atlas: 
+* **ATLAS\_NAME**: the name of the atlas
+* **SPECIES**: the scientific name of the species, e.g. “Mus musculus”
+* **ATLAS\_LINK**: a link to a website describing the atlas or any other relevant online resource
+* **ROOT\_ID**: ID of the root (base) brain region in the hierarchy of brain regions
+* **ORIENTATION**: a string specifying the orientation in [this format](https://brainglobe.info/documentation/setting-up/image-definition.html#orientation)
+* **RESOLUTION**: resolution of the atlas in micrometers (voxel spacing)
+    * For anisotropic atlases, pass a tuple of three values corresponding to the voxel spacing in asr orientation. e.g. an atlas which is 0.5μm in the anterior-posterior and left-right axis but 1.0μm in the superior-inferior axis should pass (0.5, 1.0, 0.5).
+* **\_\_version\_\_**: the version number of the atlas, starting from 0 in the first instance, and incrementing on every update / modification
+* **ATLAS\_PACKAGER**: contact (name / email) of the person who packaged the atlas in BrainGlobe
+
+
+
+## Retrieving atlas data files
+
+An important aspect of atlas packaging scripts is that they are reproducible by anyone running the code. This means that the files containing the above data (template, annotations and structures files) should be hosted on a publicly accessible resource on the internet, which does not require a login. Additionally, it is ideal for the hosted atlas files to be openly licensed, for example with the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. 
 
