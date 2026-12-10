@@ -11,6 +11,8 @@ what-is-an-atlas
 
 ## Data needed to contribute an atlas
 
+### Atlas Data
+
 To contribute your favourite atlas in a BrainGlobe-compatible format, these are the fundamental ingredients you’ll
 need to have before starting:
 
@@ -68,6 +70,8 @@ dictionaries where each dictionary describes a region with the following keys:
     that all other regions are children of. How to generate the region hierarchy is up to you; just make sure you have a
     way of generating this list of dictionaries in Python when you start creating the atlas.
 
+### Atlas Metadata
+
 Additionally, there is important metadata that must be specified for each atlas: 
 * **ATLAS\_NAME**: the name of the atlas
 * **SPECIES**: the scientific name of the species, e.g. “Mus musculus”
@@ -80,8 +84,15 @@ Additionally, there is important metadata that must be specified for each atlas:
 * **ATLAS\_PACKAGER**: contact (name / email) of the person who packaged the atlas in BrainGlobe
 
 
+## Atlas packaging
+Each BrainGlobe atlas is packaged by a dedicated atlas script, written in Python. The main functions of these scripts are to download atlas data and format them to be compatible with BrainGlobe, and to set the metadata of an atlas. This metadata is used to provide information about the atlas (e.g., which species is it about), to give credit to the original creators of the atlas data and to provide data used by other BrainGlobe tools (e.g., the atlas orientation).
 
-## Retrieving atlas data files
+Reusable functionality for atlas generation is [available from BrainGlobe](https://github.com/brainglobe/brainglobe-atlasapi/tree/main/brainglobe_atlasapi/atlas_generation/), such as the `construct_meshes_from_annotation` function. To use this functionality in your Python virtual (`conda`) environment, install `brainglobe-atlasapi` with optional dependencies `[dev, atlasgen]`. 
+
+Refer to our [existing packaging scripts](https://github.com/brainglobe/brainglobe-atlasapi/tree/main/atlas_scripts) for more examples of how to structure your very own BrainGlobe atlas packaging script. 
+
+### Retrieving Atlas Data
 
 An important aspect of atlas packaging scripts is that they are reproducible by anyone running the code. This means that the files containing the above data (template, annotations and structures files) should be hosted on a publicly accessible resource on the internet, which does not require a login. Additionally, it is ideal for the hosted atlas files to be openly licensed, for example with the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. 
 
+We recommend using [pooch](https://pypi.org/project/pooch/) to download files, as it ensures that all files used are up to date. This is done by specifying a hash (SHA-256 by default) for every file downloaded. 
