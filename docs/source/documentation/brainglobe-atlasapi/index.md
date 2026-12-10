@@ -50,7 +50,7 @@ usage/command-line-interface
 ## More details
 
 ```{toctree}
-:maxdepth: 2
+:maxdepth: 1
 adding-a-new-atlas/index
 ```
 
