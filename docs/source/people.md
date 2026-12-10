@@ -813,6 +813,11 @@ In no particular order:
 :link: https://github.com/Krrish-malhan-22
 :::
 
+:::{grid-item-card} Sriz Debnath
+:img-top: https://avatars.githubusercontent.com/u/149052515?v=4
+:link: https://github.com/Srizdebnath
+:::
+
 ::::
 
 
