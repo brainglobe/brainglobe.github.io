@@ -1,6 +1,6 @@
 ---
 blogpost: true
-date: November 26, 2026
+date: December 12, 2026
 author: Amirreza Bahramani
 location: London, United Kingdom
 category: brainglobe
@@ -58,8 +58,8 @@ You can explore all six atlases in Neuroglancer without installing software:
 
 | Atlas | Symmetric preview | Asymmetric preview |
 | --- | --- | --- |
-| CHARM | [Open CHARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.info/_static/neuroglancer/nmt_charm_sym_macaque.json) | [Open CHARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_charm_asym_macaque.json) |
-| SARM | [Open SARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.info/_static/neuroglancer/nmt_sarm_sym_macaque.json) | [Open SARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_sarm_asym_macaque.json) |
+| CHARM | [Open CHARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_charm_sym_macaque.json) | [Open CHARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_charm_asym_macaque.json) |
+| SARM | [Open SARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_sarm_sym_macaque.json) | [Open SARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_sarm_asym_macaque.json) |
 | ARM | [Open ARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_arm_sym_macaque.json) | [Open ARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_arm_asym_macaque.json) |
 
 For local analysis and visualisation, install BrainGlobe using our [installation instructions](/documentation/index). These packages use Atlas API v3; if you already have an installation, update it with:

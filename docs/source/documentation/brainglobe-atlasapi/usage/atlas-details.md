@@ -687,7 +687,7 @@ This atlas is available at 250 µm isotropic resolution in symmetric and asymmet
 * `nmt_charm_sym_macaque_250um`
 * `nmt_charm_asym_macaque_250um`
 
-[View symmetric CHARM in Neuroglancer](https://neuroglancer-demo.appspot.com/#!https://brainglobe.info/_static/neuroglancer/nmt_charm_sym_macaque.json)
+[View symmetric CHARM in Neuroglancer](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_charm_sym_macaque.json)
 or [view asymmetric CHARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_charm_asym_macaque.json).
 
 ### [Subcortical Atlas of the Rhesus Macaque (SARM)](https://doi.org/10.1016/j.neuroimage.2021.117996)
@@ -704,7 +704,7 @@ This atlas is available at 250 µm isotropic resolution in symmetric and asymmet
 * `nmt_sarm_sym_macaque_250um`
 * `nmt_sarm_asym_macaque_250um`
 
-[View symmetric SARM in Neuroglancer](https://neuroglancer-demo.appspot.com/#!https://brainglobe.info/_static/neuroglancer/nmt_sarm_sym_macaque.json)
+[View symmetric SARM in Neuroglancer](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_sarm_sym_macaque.json)
 or [view asymmetric SARM](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/nmt_sarm_asym_macaque.json).
 
 ### [Atlas of the Rhesus Macaque (ARM)](https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/macaque_tempatl/template_nmtv2.html)
