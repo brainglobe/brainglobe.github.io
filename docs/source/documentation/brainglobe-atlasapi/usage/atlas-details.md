@@ -561,6 +561,26 @@ This atlas is only available at 39μm resolution:
 [![View in neuroglancer](https://img.shields.io/badge/Neuroglancer-View%20atlas-blue)](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/whs_sd_rat.json)
 
 
+### [SIGMA Ex-vivo Rat Brain Atlas](https://doi.org/10.1038/s41467-019-13575-7)
+This atlas pairs a population-based Wistar rat (_Rattus norvegicus_) T2*-weighted MRI reference with 222 Waxholm v4 anatomical region labels registered to ex-vivo SIGMA v2 space.
+It uses the full-head reference image supplied with the source annotation and includes the Waxholm anatomical hierarchy and meshes for annotated regions and parent structures.
+
+This atlas is available at 90 µm isotropic resolution:
+
+* `sigma_exvivo_rat_90um`
+
+[![View in neuroglancer](https://img.shields.io/badge/Neuroglancer-View%20atlas-blue)](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/sigma_exvivo_rat.json)
+
+### [SIGMA In-vivo Rat Brain Atlas](https://doi.org/10.1038/s41467-019-13575-7)
+This atlas pairs a population-based Wistar rat T2-weighted MRI reference with 222 Waxholm v4 region identities registered to in-vivo SIGMA v2 space.
+It includes the anatomical hierarchy, regional and parent meshes, and grey matter, white matter and cerebrospinal fluid probability maps aligned to the MRI reference.
+
+This atlas is available at 150 µm isotropic resolution:
+
+* `sigma_invivo_rat_150um`
+
+[![View in neuroglancer](https://img.shields.io/badge/Neuroglancer-View%20atlas-blue)](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/sigma_invivo_rat.json)
+
 ### [SWC Female Rat Brain Atlas](https://brainglobe.info/blog/swc-female-rat-atlas.html#native-female-rat-atlas)
 This atlas is a population-based anatomical template generated from female Lister Hooded rats (5–8 weeks old) using automated serial two-photon tomography. 
 It provides a three-dimensional template derived from juvenile female animals, addressing gaps in both resolution and biological diversity in existing rat atlases. 
