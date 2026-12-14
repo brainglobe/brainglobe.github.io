@@ -1,6 +1,6 @@
 ---
 blogpost: true
-date: December 9, 2026
+date: December 14, 2026
 author: Amirreza Bahramani
 location: London, United Kingdom
 category: brainglobe
