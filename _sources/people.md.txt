@@ -800,7 +800,6 @@ In no particular order:
 
 :::{grid-item-card} Aman Tebriwal
 :img-top: https://avatars.githubusercontent.com/u/173245642?v=4
-:link: https://github.com/amantebriwal4321
 :::
 
 :::{grid-item-card} Antonio Falasconi
