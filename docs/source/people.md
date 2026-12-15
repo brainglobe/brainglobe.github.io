@@ -817,6 +817,11 @@ In no particular order:
 :link: https://github.com/Srizdebnath
 :::
 
+:::{grid-item-card} Aditya Singh
+:img-top: https://avatars.githubusercontent.com/u/60082699?v=4
+:link: https://github.com/adityasingh2400
+:::
+
 ::::
 
 
