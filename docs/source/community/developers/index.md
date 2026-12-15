@@ -51,7 +51,7 @@ To add a new BrainGlobe atlas, please see the guide [here](/documentation/braing
 
 ## To contribute code
 
-Before contributing code, it may be useful to familiarise yourself with the [introduction to the BrainGlobe code for developers](./intro_to_codebase.md) as well as the [testing](./testing.md), [developer tooling](./tooling.md) and [conventions](./conventions.md) sections. You should also be aware of our [AI policy](./ai_policy.md).
+Before contributing code, it may be useful to familiarise yourself with the [introduction to the BrainGlobe code for developers](./intro_to_codebase.md) as well as the [testing](./testing.md), [developer tooling](./tooling.md) and [conventions](./conventions.md) sections, as well as [the section about Pull Requests](target-pull-requests) below. You should also be aware of our [AI policy](./ai_policy.md).
 
 The core development team will support you in contributing code, irrespective of your experience.
 To ensure BrainGlobe remains easy-to-maintain, they will help ensure all code contributions meet 
@@ -102,6 +102,7 @@ pip install -e '.[dev]'
 from inside the repository. This will install the package, its dependencies,
 and its development dependencies.
 
+(target-pull-requests)=
 ### Pull requests
 
 In all cases, please submit code to the main repository via a pull request. The developers recommend, and adhere,
@@ -114,6 +115,19 @@ to the following conventions:
 - Please merge via "Squash and Merge" on GitHub to maintain a clean commit history.
 - Ask for a review from someone specific if you think they would be a particularly suited reviewer (possibly noting
   why they are suited on the PR description)
+
+:::{admonition} Pull request review limits
+:class: note
+
+To help us give each contribution thoughtful, timely feedback, we limit new contributors
+to one PR marked as "Ready for review" at a time. Draft PRs are welcome for exploring
+ideas and discussing direction, but only PRs marked as ready receive a full review
+from the maintainers. This avoids spreading our attention too thinly.
+
+That limit doesn't apply after two of your PRs have been merged, as familiarity with
+the project typically translates to less back-and-forth.
+Team members with write access are also exempt.
+:::
 
 ## To improve the documentation
 
