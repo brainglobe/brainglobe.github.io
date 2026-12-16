@@ -19,9 +19,12 @@ language: English
 
 **Figure 1. 3D rendering of the sheep brain atlas rotating in space.**
 
-## How do I use the new atlases?
+## How do I use the new atlas?
 
-You can use the sheep brain atlas for visualisation like other BrainGlobe atlases, as written below:
+You can use the Williams sheep brain atlas for analysis and visualisation like other BrainGlobe atlases. To visualise the atlases, you can either open them in Neuroglancer for viewing in the browser at:
+* [`williams_sheep_500um`](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/williams_sheep.json)
+
+or you can view them locally:
 
 * Install BrainGlobe ([instructions](/documentation/index))
 * Open napari and follow the steps in our [download tutorial](/tutorials/manage-atlases-in-GUI.md) for `williams_sheep_500um`
