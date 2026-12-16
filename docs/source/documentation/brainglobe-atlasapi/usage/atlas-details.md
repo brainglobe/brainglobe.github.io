@@ -740,6 +740,13 @@ This atlas is only available at 500um resolution:
 
 [![View in neuroglancer](https://img.shields.io/badge/Neuroglancer-View%20atlas-blue)](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/csl_cat.json)
 
+### [Williams Sheep Brain Atlas](https://doi.org/10.1021/acschemneuro.4c00561)
+This is a stereotaxic sheep brain atlas as created by [Williams et al.](https://doi.org/10.1021/acschemneuro.4c00561), comprised of a template averaged from T1-weighted MRI images of 16 sheep, and with cerebral cortex grey matter manually annotated. The atlas was created to study the grey matter abnormalities in a sheep model for Huntington's Disease. Note that the cerebellum and white matter structures are not annotated for the purposes of this atlas. 
+
+Available versions:
+* `williams_sheep_500um`
+
+[![View in neuroglancer](https://img.shields.io/badge/Neuroglancer-View%20atlas-blue)](https://neuroglancer-demo.appspot.com/#!https://brainglobe.s3.amazonaws.com/ng_state_files/williams_sheep.json)
 
 ## Bird
 ### [Eurasian blackcap atlas](https://doi.org/10.1016/j.cub.2026.03.034)
