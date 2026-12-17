@@ -26,45 +26,61 @@ If you are new to GitHub, or you have any questions about writing your script, f
 [BrainGlobe tag over at the image.sc forum](https://forum.image.sc/tag/brainglobe) and we’ll be very happy to provide
 you with all the assistance you need to contribute to the project!
 
-## What data do you need to contribute an atlas to the BrainGlobe Initiative?
+## Data needed to contribute an atlas
 
 To contribute your favourite atlas in a BrainGlobe-compatible format, these are the fundamental ingredients you’ll
 need to have before starting:
 
-* Information to credit the atlas: a publication, if available, and a website of the atlas, if available.
-* A reference 3D stack in your favorite format, as long as you can load it to a numpy array. This will be the reference
-stack, used to represent the anatomy of the brain. If you have more than one reference brain (e.g., multiple transgenic
+1. **Information to credit the atlas**
+
+    A publication and / or a website of the atlas, if available.
+2. **A reference / template 3D stack** 
+
+    This is a 3D image that represents the anatomy of the brain. 
+    
+    This can be in your favorite format, as long as you can load it to a numpy array. .nii, .tif and .txt formats are supported by our `load_any` function. This data will be the reference
+stack, used to represent the anatomy of the brain. 
+
+    If you have more than one reference brain (e.g., multiple transgenic
 lines that people can use for registrations), don’t worry: just choose the most important one, and the others can be
 distributed via BrainGlobe as well.
-* An annotation 3D stack that contains 0s in all non-annotated voxels, and integer numbers that correspond to the ids
+3. **An annotation 3D stack**
+
+    This is a 3D volume which annotates voxels in the reference based on brain region. 
+    
+    The stack must contain 0s in all non-annotated voxels, and integer numbers that correspond to the ids
 of all the different regions. IDs should refer to the finest level of your region hierarchy. For example, in a brain
 where the telecephalon has ID 1, the cortex ID 2, and the visual cortex ID 3, a voxel in the visual cortex should just
 have 3. The BrainGlobe Atlas API will know how to take care of pooling all voxels that belong to the cortex using the
 annotation and the region hierarchy information (more on that later).
-* A description of all the structures of the brain and their hierarchy. This represented in BrainGlobe with a list of
+4. **A structures / ontology file**
+
+    This is a description of all the structures of the brain and their hierarchy. 
+    
+    This is represented in BrainGlobe with a list of
 dictionaries where each dictionary describes a region with the following keys:
 
-```python
-STRUCTURE_TEMPLATE = {
-   "acronym": "VIS",  # shortened name of the region
-   "id": 3,  # region id
-   "name": "visual cortex",  # full region name
-   "structure_id_path": [1, 2, 3],  # path to the structure in the structures hierarchy, up to current id
-   "rgb_triplet": [255, 255, 255],  # default color for visualizing the region, feel free to leave white or randomize it
-}
-```
+    ```python
+    STRUCTURE_TEMPLATE = {
+    "acronym": "VIS",  # shortened name of the region
+    "id": 3,  # region id as used in the annotation
+    "name": "visual cortex",  # full region name
+    "structure_id_path": [1, 2, 3],  # path to the structure in the structures hierarchy, up to current id
+    "rgb_triplet": [255, 255, 255],  # default color for visualizing the region, feel free to leave white or randomize it with a fixed seed
+    }
+    ```
 
-The `structure_id_path` is the fundamental key argument for `brainglobe-atlasapi` to understand the hierarchy of your regions.
-Going back to our example above, if telencephalon is 1, cortex 2, and visual cortex 3, `structure_id_path` for the
-cortex region will be \[1, 2], and for the visual cortex region will be \[1, 2, 3]. you don’t necessarily need a fixed
-number of levels in your hierarchy. You should just make sure that there is one and only one root region (i.e., a region
-with `structure_id_path` of length 1). If your atlas does not have a multilevel hierarchy, just create a root region
-that all other regions are children of. How to generate the region hierarchy is up to you; just make sure you have a
-way of generating this list of dictionaries in python when you’ll start creating the atlas.
+    The `structure_id_path` is the fundamental key argument for `brainglobe-atlasapi` to understand the hierarchy of your regions.
+    Going back to our example above, if telencephalon is 1, cortex 2, and visual cortex 3, `structure_id_path` for the
+    cortex region will be \[1, 2], and for the visual cortex region will be \[1, 2, 3]. you don’t necessarily need a fixed
+    number of levels in your hierarchy. You should just make sure that there is one and only one root region (i.e., a region
+    with `structure_id_path` of length 1). If your atlas does not have a multilevel hierarchy, just create a root region
+    that all other regions are children of. How to generate the region hierarchy is up to you; just make sure you have a
+    way of generating this list of dictionaries in python when you’ll start creating the atlas.
 
-:::{caution}
-Do not use 0 (zero) as the id of a structure, because the annotation stack will contain zeros where no structure is defined!
-:::
+    :::{caution}
+    Do not use 0 (zero) as the id of a structure, because the annotation stack will contain zeros where no structure is defined!
+    :::
 
 ## How to generate an atlas programmatically?
 
@@ -80,27 +96,30 @@ Each BrainGlobe atlas is generated by its custom atlas script, written in Python
 
 **The metadata that needs to be specified in the atlas script is:**
 
-* RES\_UM: resolution of the atlas in micrometers (voxel spacing)
-* ATLAS\_NAME: the name
-* SPECIES: e.g. “Mus musculus”
-* ATLAS\_LINK: a link to a website describing the atlas or any other relevant online resource
-* CITATION: the details of a published paper/preprint in which the atlas was first described
-* ATLAS\_PACKAGER: contact (name / email) of the person who packaged the atlas in BrainGlobe
-* ORIENTATION: a string specifying the orientation in brainglobe-space format
-* \_\_version\_\_: the version number of the atlas: when atlases get updated/modified new versions are released.
-* root structure id: ID of the root (base) brain region in the hierarchy of brain regions.
+* **RES\_UM**: resolution of the atlas in micrometers (voxel spacing)
+* **ATLAS\_NAME**: the name of the atlas
+* **SPECIES**: the scientific name of the species, e.g. “Mus musculus”
+* **ATLAS\_LINK**: a link to a website describing the atlas or any other relevant online resource
+* **CITATION**: the doi link of a published paper/preprint in which the atlas was first described
+* **ATLAS\_PACKAGER**: contact (name / email) of the person who packaged the atlas in BrainGlobe
+* **ORIENTATION**: a string specifying the orientation in [brainglobe-space](https://brainglobe.info/documentation/brainglobe-space/index.html) format
+* **\_\_version\_\_**: the version number of the atlas: when atlases get updated/modified new versions are released.
+* **root_id**: ID of the root (base) brain region in the hierarchy of brain regions.
 
 This metadata is used to provide information about the atlas (e.g., which species is it about), to give credit to the
 original creators of the atlas data and to provide data used by other BrainGlobe tools (e.g., the atlas orientation).
 
 **In addition to laying out the metadata, atlas scripts are being used to load (or download) the actual atlas data:**
 
-* Template image volume: a 3D image with the atlas’ template
-* Annotated image volume: a 3D image where each voxel is annotated with the ID of the atlas brain region at that point
-* hemispheres stack (optional): a 3D image where each voxel is annotated with the ID of the hemisphere it belongs to
-* Structures list: a list of brain regions (structures) names
-* Meshes dict: a dictionary with entries of the type structure->file path specifying the path to the .obj mesh file
+* **Template image volume**: a 3D image with the atlas’ template
+* **Additional references** (optional): a dictionary with entries of the type name->reference volume specifying any additional references that may exist for the atlas
+* **Annotated image volume**: a 3D image where each voxel is annotated with the ID of the atlas brain region at that point
+* **hemispheres stack** (optional): a 3D image where each voxel is annotated with the ID of the hemisphere it belongs to
+* **Structures list**: a list of brain regions (structures) names
+* **Meshes dict**: a dictionary with entries of the type structure->file path specifying the path to the .obj mesh file
 of each brain region
+
+Refer to our [developer's guide](https://brainglobe.info/community/developers/index.html), and see our [template script](https://github.com/brainglobe/brainglobe-atlasapi/blob/main/atlas_scripts/template_script.py) for the recommended structure of the packaging script. We recommend using [pooch](https://pypi.org/project/pooch/) to download files, as it ensures that all files used are up to date. 
 
 ### Atlas generation
 
@@ -115,7 +134,7 @@ csv files with the structures metadata information, a JSON file laying out the a
 While most atlases will have a set of 3D images that can be used as annotated and template stacks, not all atlases will have mesh files for each brain region in the atlas.
 However, regions’ meshes are used frequently by BrainGlobe tools, especially in `brainrender` for visualizing anatomical data in 3D.
 For this reason, the atlas generation code from BrainGlobe provides functionality that can be used to generate such mesh files.
-A mask image is created which only contains the annotation for the brain region of interest, and a marching cubes algorithm is used to identify the surface of the region; finally, a mesh is created from the output of the marching cubes algorithm, and the results are saved to a .obj file.
+A mask image is created which only contains the annotation for the brain region of interest, which is then used to create a mesh using [vedo](https://pypi.org/project/vedo/) (or optionally, a marching cubes algorithm). The results are saved to a .obj file.
 Repeating the process for each region in the atlas, it is possible to easily create all the necessary meshes.
 
 ### How can I be sure I get credited for the atlas I contributed?
@@ -131,7 +150,7 @@ The `ATLAS_PACKAGER` argument in the metadata allow specifying the name and cont
 
 To check if everything went smoothly,
 you can just go to the folder with the atlas content
-(named `atlasname_resolutionum` in the directory you were generating the atlas in) and check out its content.&#x20;
+(named `atlasname_resolutionum` in the directory you were generating the atlas in) and check out its contents.&#x20;
 
 For the metadata, you can just open the json files and inspect them.
 
@@ -139,7 +158,8 @@ Once an atlas is created with BrainGlobe’s atlas generation tools, it can be u
 These include [brainrender](/documentation/brainrender/index) and [brainrender-napari](/tutorials/visualise-atlas-napari) which provide a convenient way to visually inspect the generated atlas meshes.
 
 For example, you can visualise various parts of the Max Planck Zebrafish Brain Atlas next to each other by running the script below. You can do the same with your own newly-packaged atlas (or any other BrainGlobe atlas) by replacing the atlas name, the name of the additional reference, and the acronym of the structure you're interested in, and the BrainGlobe directory. They will open as an image layer, and a label layer, respectively.
-You know the orientation is correct if you are looking at upright (dorsal top, ventral bottom) frontal sections, and when you scroll the slider to inspect sections with a higher index, you are moving from anterior to posterior.
+
+You know the orientation is correct if you are looking at upright (dorsal top, ventral bottom) frontal sections, and when you scroll the slider to inspect sections with a higher index, you are moving from anterior to posterior. Note that in the 3D view, `napari v0.6.0` and later use a different 3D coordinate system to `brainrender`, so you may need to [manually change the coordinate system within napari](https://brainglobe.info/documentation/setting-up/image-definition.html#napari-3d-orientation-for-brainrender). 
 
 ```python
 from brainrender_napari.napari_atlas_representation import NapariAtlasRepresentation
@@ -160,6 +180,21 @@ if __name__ == "__main__":
     napari_atlas.add_structure_to_viewer("<structure_id>")
     napari.run()
 ```
+
+### Additional documentation to contribute
+
+If you'd like, you can also [contribute a blog post](https://brainglobe.info/community/developers/index.html#to-improve-the-documentation) to our website detailing your atlas. This is a great way to communicate the selling points of your atlas to BrainGlobe users. You have creative freedom in the contents of the blog, but we kindly request that you include the following information: 
+1. A description of the atlas (species, modality, resolution, etc)
+2. Motivation for adding the atlas to BrainGlobe
+3. Images of the atlas
+4. Visualisation instructions and info about adding one's own atlas
+    * See [this example](https://brainglobe.info/blog/danionella-atlas-added.html#how-do-i-use-the-new-atlas) as a reference
+
+Other vital bits of documentation include: 
+* updating our documentation of [atlas details](https://github.com/brainglobe/brainglobe.github.io/tree/main/docs/source/documentation), where we have a short description of each atlas
+* updating our [atlas table](https://github.com/brainglobe/brainglobe.github.io/blob/main/docs/source/documentation/brainglobe-atlasapi/_atlas_table.md)
+* updating our `brainglobe-atlasapi` [README file](https://github.com/brainglobe/brainglobe-atlasapi/blob/main/README.md) (same format as atlas table)
+
 
 ## Uploading the atlas
 
