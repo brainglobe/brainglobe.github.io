@@ -51,7 +51,7 @@ To add a new BrainGlobe atlas, please see the guide [here](/documentation/braing
 
 ## To contribute code
 
-Before contributing code, it may be useful to familiarise yourself with the [introduction to the BrainGlobe code for developers](./intro_to_codebase.md) as well as the [testing](./testing.md), [developer tooling](./tooling.md) and [conventions](./conventions.md) sections, as well as [the section about Pull Requests](target-pull-requests) below. You should also be aware of our [AI policy](./ai_policy.md).
+Before contributing code, it may be useful to familiarise yourself with the [introduction to the BrainGlobe code for developers](./intro_to_codebase.md) as well as the [testing](./testing.md), [developer tooling](./tooling.md), [conventions](./conventions.md), and [the section about Pull requests](target-pull-requests) sections. You should also be aware of our [AI policy](./ai_policy.md).
 
 The core development team will support you in contributing code, irrespective of your experience.
 To ensure BrainGlobe remains easy-to-maintain, they will help ensure all code contributions meet 
