@@ -793,6 +793,11 @@
         <span class="sa">f</span><span class="s2">"Annotation image has dimension: </span><span class="si">{</span><span class="n">atlas</span><span class="o">.</span><span class="n">annotation</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, "</span>
         <span class="sa">f</span><span class="s2">"while template image has dimension </span><span class="si">{</span><span class="n">atlas</span><span class="o">.</span><span class="n">template</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
     <span class="p">)</span>
+    <span class="k">assert</span> <span class="n">atlas</span><span class="o">.</span><span class="n">hemispheres</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">atlas</span><span class="o">.</span><span class="n">template</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="p">(</span>
+        <span class="s2">"Hemisphere and template images have different dimensions. </span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"Hemisphere image has dimension: </span><span class="si">{</span><span class="n">atlas</span><span class="o">.</span><span class="n">hemispheres</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"while template image has dimension </span><span class="si">{</span><span class="n">atlas</span><span class="o">.</span><span class="n">template</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
+    <span class="p">)</span>
     <span class="k">return</span> <span class="kc">True</span></div>
 
 
@@ -1186,6 +1191,137 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_component_metadata_shape</span><span class="p">(</span>
+    <span class="n">component</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">nested_keys</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate that a component metadata dict has the expected shape.</span>
+
+<span class="sd">    Recursively checks that `component` is a dict containing `name`,</span>
+<span class="sd">    `version`, and `location` keys of type `str`, and that any sub-dicts</span>
+<span class="sd">    named in `nested_keys` are themselves present and have the same</span>
+<span class="sd">    three-key shape.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    component : dict</span>
+<span class="sd">        The component metadata dict to validate (e.g.</span>
+<span class="sd">        `atlas.metadata["template"]`).</span>
+<span class="sd">    label : str</span>
+<span class="sd">        A human-readable label for `component`, used in assertion</span>
+<span class="sd">        messages (e.g. "template", "annotation_set.template").</span>
+<span class="sd">    nested_keys : tuple of str, optional</span>
+<span class="sd">        Names of sub-dicts within `component` that should be recursively</span>
+<span class="sd">        validated against the same three-key shape. By default, empty.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        True if `component` and any nested sub-dicts have the expected</span>
+<span class="sd">        shape.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    AssertionError</span>
+<span class="sd">        If `component` is not a dict, is missing a required key, a key</span>
+<span class="sd">        has the wrong type, or a nested sub-dict fails the same checks.</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">component</span><span class="p">,</span> <span class="nb">dict</span><span class="p">),</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> should be a dict, but got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">component</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
+    <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">component</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> is missing key: </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">component</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="nb">str</span><span class="p">),</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> should be of type str, "</span>
+            <span class="sa">f</span><span class="s2">"but got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">component</span><span class="p">[</span><span class="n">key</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">nested_key</span> <span class="ow">in</span> <span class="n">nested_keys</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">nested_key</span> <span class="ow">in</span> <span class="n">component</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> is missing key: </span><span class="si">{</span><span class="n">nested_key</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">_validate_component_metadata_shape</span><span class="p">(</span>
+            <span class="n">component</span><span class="p">[</span><span class="n">nested_key</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">nested_key</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="kc">True</span>
+
+
+<div class="viewcode-block" id="validate_nested_metadata_structure">
+<a class="viewcode-back" href="../../../documentation/brainglobe-atlasapi/api/brainglobe_atlasapi.atlas_generation.validate_atlases.validate_nested_metadata_structure.html#brainglobe_atlasapi.atlas_generation.validate_atlases.validate_nested_metadata_structure">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_nested_metadata_structure</span><span class="p">(</span><span class="n">atlas</span><span class="p">:</span> <span class="n">BrainGlobeAtlas</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate the nested component metadata structure of the atlas.</span>
+
+<span class="sd">    Checks that `atlas.metadata` contains `template`, `annotation_set`,</span>
+<span class="sd">    `terminology`, and `coordinate_space` entries, that each is a dict</span>
+<span class="sd">    with `name`, `version`, and `location` string keys, that</span>
+<span class="sd">    `annotation_set` additionally contains `template` and `terminology`</span>
+<span class="sd">    sub-dicts of the same shape, and that `coordinate_space` additionally</span>
+<span class="sd">    contains a `template` sub-dict of the same shape.</span>
+
+<span class="sd">    Also checks that the `template` and `terminology` sub-dicts of</span>
+<span class="sd">    `annotation_set` are identical to the top-level `template` and</span>
+<span class="sd">    `terminology` entries.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    atlas : BrainGlobeAtlas</span>
+<span class="sd">        The BrainGlobeAtlas object to validate.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        True if the nested metadata structure adheres to the expected</span>
+<span class="sd">        shape and `annotation_set` is consistent with the top-level</span>
+<span class="sd">        `template` and `terminology`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    AssertionError</span>
+<span class="sd">        If a required component is missing from the metadata, is not a</span>
+<span class="sd">        dict, is missing a required string key, or if the `template` or</span>
+<span class="sd">        `terminology` sub-dict of `annotation_set` differs from the</span>
+<span class="sd">        corresponding top-level entry.</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">,</span> <span class="nb">dict</span><span class="p">),</span> <span class="p">(</span>
+        <span class="s2">"atlas.metadata should be a dict, but got "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
+    <span class="p">)</span>
+
+    <span class="n">required_keys</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"template"</span><span class="p">,</span>
+        <span class="s2">"annotation_set"</span><span class="p">,</span>
+        <span class="s2">"terminology"</span><span class="p">,</span>
+        <span class="s2">"coordinate_space"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">required_keys</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"atlas.metadata is missing key: </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="n">_validate_component_metadata_shape</span><span class="p">(</span><span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"template"</span><span class="p">],</span> <span class="s2">"template"</span><span class="p">)</span>
+    <span class="n">_validate_component_metadata_shape</span><span class="p">(</span>
+        <span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"terminology"</span><span class="p">],</span> <span class="s2">"terminology"</span>
+    <span class="p">)</span>
+    <span class="n">_validate_component_metadata_shape</span><span class="p">(</span>
+        <span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"annotation_set"</span><span class="p">],</span>
+        <span class="s2">"annotation_set"</span><span class="p">,</span>
+        <span class="n">nested_keys</span><span class="o">=</span><span class="p">(</span><span class="s2">"template"</span><span class="p">,</span> <span class="s2">"terminology"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">_validate_component_metadata_shape</span><span class="p">(</span>
+        <span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"coordinate_space"</span><span class="p">],</span>
+        <span class="s2">"coordinate_space"</span><span class="p">,</span>
+        <span class="n">nested_keys</span><span class="o">=</span><span class="p">(</span><span class="s2">"template"</span><span class="p">,),</span>
+    <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"template"</span><span class="p">,</span> <span class="s2">"terminology"</span><span class="p">):</span>
+        <span class="n">nested_component</span> <span class="o">=</span> <span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"annotation_set"</span><span class="p">][</span><span class="n">key</span><span class="p">]</span>
+        <span class="n">top_level_component</span> <span class="o">=</span> <span class="n">atlas</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">nested_component</span> <span class="o">==</span> <span class="n">top_level_component</span><span class="p">,</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"annotation_set.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">nested_component</span><span class="si">}</span><span class="s2">) does not match "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">top_level_component</span><span class="si">}</span><span class="s2">)."</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+
 <div class="viewcode-block" id="report_validation_results">
 <a class="viewcode-back" href="../../../documentation/brainglobe-atlasapi/api/brainglobe_atlasapi.atlas_generation.validate_atlases.report_validation_results.html#brainglobe_atlasapi.atlas_generation.validate_atlases.report_validation_results">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">report_validation_results</span><span class="p">(</span><span class="n">validation_results</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1248,6 +1384,7 @@
         <span class="n">validate_unique_acronyms</span><span class="p">,</span>
         <span class="n">validate_atlas_name</span><span class="p">,</span>
         <span class="n">validate_atlas_name_listed</span><span class="p">,</span>
+        <span class="n">validate_nested_metadata_structure</span><span class="p">,</span>
     <span class="p">]</span></div>
 
 

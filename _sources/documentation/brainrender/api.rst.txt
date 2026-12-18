@@ -15,21 +15,21 @@ Information on specific functions, classes, and methods.
     :recursive:
     :nosignatures:
 
+    brainrender.camera
     brainrender.settings
     brainrender.actor
-    brainrender.camera
-    brainrender.cameras
     brainrender.scene
-    brainrender.atlas
-    brainrender.render
     brainrender.video
-    brainrender.actors.streamlines
-    brainrender.actors.cylinder
-    brainrender.actors.volume
-    brainrender.actors.ruler
-    brainrender.actors.neurons
-    brainrender.actors.line
+    brainrender.render
+    brainrender.cameras
+    brainrender.atlas
     brainrender.actors.points
+    brainrender.actors.volume
+    brainrender.actors.line
+    brainrender.actors.ruler
+    brainrender.actors.cylinder
+    brainrender.actors.neurons
+    brainrender.actors.streamlines
     brainrender.atlas_specific.allen_brain_atlas.streamlines
     brainrender.atlas_specific.allen_brain_atlas.gene_expression.ge_utils
     brainrender.atlas_specific.allen_brain_atlas.gene_expression.api

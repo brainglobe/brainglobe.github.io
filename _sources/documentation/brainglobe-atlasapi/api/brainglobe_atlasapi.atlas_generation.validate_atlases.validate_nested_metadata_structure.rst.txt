@@ -1,0 +1,6 @@
+validate\_nested\_metadata\_structure
+=====================================
+
+.. currentmodule:: brainglobe_atlasapi.atlas_generation.validate_atlases
+
+.. autofunction:: validate_nested_metadata_structure

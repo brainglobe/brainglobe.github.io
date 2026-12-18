@@ -499,32 +499,32 @@ In no particular order:
 :::
 
 :::{grid-item-card} Leonard Schwigon
-:img-top: /_static/ibu-logo.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0009-0004-1453-2638
 :::
 
 :::{grid-item-card} Dinora Abdulazhanova
-:img-top: /_static/ibu-logo.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://uol.de/ibu/neurosensorik/team/dinora-abdulazhanova
 :::
 
 :::{grid-item-card} Katrin Haase
-:img-top: /_static/ibu-logo.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0000-0002-1365-2548
 :::
 
 :::{grid-item-card} Dominik Heyers
-:img-top: /_static/ibu-logo.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0000-0002-2831-6985
 :::
 
 :::{grid-item-card} Isabelle Museliak
-:img-top: /_static/ibu-logo.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0000-0001-7242-3123
 :::
 
 :::{grid-item-card} Henrik Mouritsen
-:img-top: /_static/ibu-logo.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0000-0001-7082-4839
 :::
 
@@ -674,27 +674,27 @@ In no particular order:
 :::
 
 :::{grid-item-card} Alireza Saeedi
-:img-top: /_static/molerat.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0000-0003-3728-5620  
 :::
 
 :::{grid-item-card} Nasibeh Amini
-:img-top: /_static/molerat.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0009-0000-4417-9522
 :::
 
 :::{grid-item-card} Aref hossein Akhlaghi
-:img-top: /_static/molerat.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0009-0002-7553-9601
 :::
 
 :::{grid-item-card} Li Zhang
-:img-top: /_static/molerat.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://orcid.org/0000-0003-1637-2522
 :::
 
 :::{grid-item-card} Leoni-Marie Webb
-:img-top: /_static/molerat.png
+:img-top: /_static/placeholder-avatar.svg
 :link: https://www.linkedin.com/in/leoni-marie-webb-b87504251
 :::
 
@@ -815,6 +815,51 @@ In no particular order:
 :::{grid-item-card} Sriz Debnath
 :img-top: https://avatars.githubusercontent.com/u/149052515?v=4
 :link: https://github.com/Srizdebnath
+:::
+
+:::{grid-item-card} Aditya Singh
+:img-top: https://avatars.githubusercontent.com/u/60082699?v=4
+:link: https://github.com/adityasingh2400
+:::
+
+:::{grid-item-card} Ashish Soni
+:img-top: https://avatars.githubusercontent.com/u/210054160?v=4
+:link: https://github.com/ashishsoni-ai
+:::
+
+:::{grid-item-card} Vasco Schiavo
+:img-top: https://avatars.githubusercontent.com/u/115561717?v=4
+:link: https://github.com/VascoSch92
+:::
+
+:::{grid-item-card} Somanshu Jha
+:img-top: https://avatars.githubusercontent.com/u/201431572?v=4
+:link: https://github.com/Somanshu-Jha
+:::
+
+:::{grid-item-card} Ethan Strominger
+:img-top: https://avatars.githubusercontent.com/u/32078396?v=4
+:link: https://github.com/ethanstrominger
+:::
+
+:::{grid-item-card} Johanna Perens
+:img-top: /_static/placeholder-avatar.svg
+:::
+
+:::{grid-item-card} Byungil Lee
+:img-top: /_static/placeholder-avatar.svg
+:::
+
+:::{grid-item-card} Pramod Jangam
+:img-top: /_static/placeholder-avatar.svg
+:::
+
+:::{grid-item-card} Jagandeep Singh
+:img-top: /_static/placeholder-avatar.svg
+:::
+
+:::{grid-item-card} Nada Ghanem
+:img-top: /_static/placeholder-avatar.svg
 :::
 
 ::::

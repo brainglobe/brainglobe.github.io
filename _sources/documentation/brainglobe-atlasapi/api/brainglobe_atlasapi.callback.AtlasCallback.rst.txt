@@ -1,0 +1,100 @@
+AtlasCallback
+=============
+
+.. currentmodule:: brainglobe_atlasapi.callback
+
+.. autoclass:: AtlasCallback
+   :members:
+   :show-inheritance:
+   :inherited-members:
+
+   
+   
+
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+   
+   
+      ~AtlasCallback.absolute_update
+   
+   
+      ~AtlasCallback.as_callback
+   
+   
+      ~AtlasCallback.branch
+   
+   
+      ~AtlasCallback.branch_coro
+   
+   
+      ~AtlasCallback.branched
+   
+   
+      ~AtlasCallback.call
+   
+   
+      ~AtlasCallback.close
+   
+   
+      ~AtlasCallback.no_op
+   
+   
+      ~AtlasCallback.relative_update
+   
+   
+      ~AtlasCallback.set_size
+   
+   
+      ~AtlasCallback.wrap
+   
+   
+   
+
+   
+   
+
+   
+
+   
+   

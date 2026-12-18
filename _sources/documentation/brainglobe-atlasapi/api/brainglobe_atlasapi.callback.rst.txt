@@ -1,0 +1,21 @@
+﻿brainglobe\_atlasapi.callback
+=============================
+
+.. rubric:: Description
+
+.. automodule:: brainglobe_atlasapi.callback
+
+.. currentmodule:: brainglobe_atlasapi.callback
+
+
+.. rubric:: Classes
+
+.. autosummary::
+    :toctree: .
+    :nosignatures:
+    
+    AtlasCallback
+    
+
+
+

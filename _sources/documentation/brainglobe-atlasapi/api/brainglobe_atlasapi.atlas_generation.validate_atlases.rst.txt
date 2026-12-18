@@ -46,6 +46,8 @@
     
     validate_metadata
     
+    validate_nested_metadata_structure
+    
     validate_template_image_pixels
     
     validate_unique_acronyms
