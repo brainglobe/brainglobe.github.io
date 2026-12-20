@@ -2,9 +2,6 @@
 
 ## Error messages
 
-Some error in `brainmapper` may come from the `cellfinder` cell detection algorithm. Please also check the 
-[cellfinder error messages section](/documentation/cellfinder/troubleshooting/error-messages).
-
 ### OSError: [Errno 24] Too many open files
 
 ```bash

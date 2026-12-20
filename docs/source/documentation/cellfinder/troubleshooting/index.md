@@ -30,12 +30,11 @@ As `brainmapper` relies on a number of third party libraries, notably
 - [cuDNN](https://developer.nvidia.com/cudnn),
 
 there may be issues while running the software.
-If you are having any issues, please see the following sections:
+If you are having any issues, please see the following section:
 
 ```{toctree}
 :maxdepth: 1
 speed-up
-error-messages
 ```
 
 ## Anything else
