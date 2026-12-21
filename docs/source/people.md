@@ -862,6 +862,11 @@ In no particular order:
 :img-top: /_static/placeholder-avatar.svg
 :::
 
+:::{grid-item-card} Aman Singh
+:img-top: https://avatars.githubusercontent.com/u/154388311?v=4
+:link: https://github.com/DYHARDx
+:::
+
 ::::
 
 
