@@ -51,7 +51,7 @@ usage/command-line-interface
 
 ```{toctree}
 :maxdepth: 1
-adding-a-new-atlas
+adding-a-new-atlas/index
 ```
 
 ## Citation
