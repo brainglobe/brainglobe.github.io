@@ -315,6 +315,7 @@ To know what atlases are available through BrainGlobe, we can use the `show_atla
     │  vfb_jrc2018u_vnc_fly_0.4um                                          3.0     │
     │  whs_sd_rat_39um                                                     3.0     │
     │  whs_sd_swc_female_rat_39um                                          3.0     │
+    │  williams_sheep_500um                                                3.0     │
     ╰──────────────────────────────────────────────────────────────────────────────╯
 
 
@@ -459,7 +460,7 @@ Anatomical reference (or template) image:
 
     Warning: atlas.reference is a deprecated alias for atlas.template, and will be removed in future versions.
 
-    <matplotlib.image.AxesImage object at 0x7f62f0f14ec0>
+    <matplotlib.image.AxesImage object at 0x7fd444d3e270>
 
 
 
@@ -496,7 +497,7 @@ Annotations stack
  .. code-block:: none
 
 
-    <matplotlib.image.AxesImage object at 0x7f62f0f56d50>
+    <matplotlib.image.AxesImage object at 0x7fd499b6f4d0>
 
 
 
@@ -526,7 +527,7 @@ Hemisheres stack:
  .. code-block:: none
 
 
-    <matplotlib.image.AxesImage object at 0x7f62f0f9a990>
+    <matplotlib.image.AxesImage object at 0x7fd499bbb110>
 
 
 
@@ -1548,7 +1549,7 @@ To get the mask for a region, use
  .. code-block:: none
 
 
-    <matplotlib.image.AxesImage object at 0x7f62f0d69810>
+    <matplotlib.image.AxesImage object at 0x7fd49917df90>
 
 
 
@@ -1796,7 +1797,7 @@ Now print hemisphere string
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.038 seconds)
+   **Total running time of the script:** (0 minutes 1.454 seconds)
 
 
 .. _sphx_glr_download_api_examples_brainglobe_atlasapi.py:

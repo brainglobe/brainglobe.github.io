@@ -1102,18 +1102,16 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dask</span><span class="p">:</span>
             <span class="n">rid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rid</span><span class="o">.</span><span class="n">compute</span><span class="p">())</span>
 
-        <span class="c1"># If we want to cut the result at some high level of the hierarchy:</span>
-        <span class="k">if</span> <span class="n">hierarchy_lev</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">rid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">structures</span><span class="p">[</span><span class="n">rid</span><span class="p">][</span><span class="s2">"structure_id_path"</span><span class="p">][</span><span class="n">hierarchy_lev</span><span class="p">]</span>
-
-        <span class="k">if</span> <span class="n">as_acronym</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">structures</span><span class="p">[</span><span class="n">rid</span><span class="p">]</span>
+            <span class="c1"># If we want to cut the result at some high level of the hierarchy:</span>
+            <span class="k">if</span> <span class="n">hierarchy_lev</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">rid</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"structure_id_path"</span><span class="p">][</span><span class="n">hierarchy_lev</span><span class="p">]</span>
                 <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">structures</span><span class="p">[</span><span class="n">rid</span><span class="p">]</span>
-                <span class="k">return</span> <span class="n">d</span><span class="p">[</span><span class="s2">"acronym"</span><span class="p">]</span>
-            <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">key_error_string</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">rid</span></div>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">key_error_string</span> <span class="k">if</span> <span class="n">as_acronym</span> <span class="k">else</span> <span class="n">rid</span>
+
+        <span class="k">return</span> <span class="n">d</span><span class="p">[</span><span class="s2">"acronym"</span><span class="p">]</span> <span class="k">if</span> <span class="n">as_acronym</span> <span class="k">else</span> <span class="n">rid</span></div>
 
 
     <span class="c1"># Meshes-related methods:</span>
